@@ -3,6 +3,8 @@ const resize = document.getElementById("resize");
 const amountPixels = document.getElementById("amountPixels");
 const sizePixelsX = document.getElementById("sizeX");
 const sizePixelsY = document.getElementById("sizeY");
+const posPixelsX = document.getElementById("posX");
+const posPixelsY = document.getElementById("posY");
 const durationPixels = document.getElementById("durationPixels");
 const dataLength = document.getElementById("dataLength");
 const code = document.getElementById("code");
@@ -129,6 +131,8 @@ function updateCanvas(newX, newY) {
             }
         }
     }
+
+    output = `${posPixelsX.value}:${posPixelsY.value};${output}`
 
     code.textContent = output
     dataLength.textContent = `Data length: ${output.length} characters`
