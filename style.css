@@ -1,0 +1,12 @@
+#sizeX, #sizeY {
+    width: 5em;
+}
+#canvas {
+    width: 25em;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+#code {
+    width: 90%;
+    overflow-wrap: anywhere;
+}
