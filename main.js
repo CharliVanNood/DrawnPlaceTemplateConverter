@@ -142,6 +142,7 @@ function updateCanvas(newX, newY) {
     }
 
     output = `${posPixelsX.value}:${posPixelsY.value};${output}`
+    output = `${newX}:${newY};${output}`
 
     code.textContent = output
     dataLength.textContent = `Data length: ${output.length} characters`
