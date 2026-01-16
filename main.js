@@ -100,13 +100,20 @@ function updateCanvas(newX, newY) {
     let amount_color = 0;
 
     let threshold = compression.value;
+    let x1 = 0;
+    let y1 = 0;
     for (let i = 0; i < pixels.length; i++) {
-        if (pixels[i] != current_color && amount_color > threshold) {
+        if (pixels[i] != current_color && (amount_color > threshold || x1 == 0)) {
             output += `${current_color}:${amount_color};`
             current_color = pixels[i]
             amount_color = 1
         } else {
             amount_color += 1
+        }
+        x1 += 1;
+        if (x1 == newX) {
+            x1 = 0;
+            y1 += 1;
         }
     }
     output += `${current_color}:${amount_color};`
