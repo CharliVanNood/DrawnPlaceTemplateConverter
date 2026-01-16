@@ -1,4 +1,4 @@
-#sizeX, #sizeY, #posX, #posY {
+#sizeX, #sizeY, #posX, #posY, #compression {
     width: 5em;
 }
 #canvas {

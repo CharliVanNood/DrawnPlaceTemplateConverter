@@ -7,6 +7,7 @@ const posPixelsX = document.getElementById("posX");
 const posPixelsY = document.getElementById("posY");
 const durationPixels = document.getElementById("durationPixels");
 const dataLength = document.getElementById("dataLength");
+const compression = document.getElementById("compression");
 const code = document.getElementById("code");
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
@@ -98,8 +99,9 @@ function updateCanvas(newX, newY) {
     let current_color = pixels[0];
     let amount_color = 0;
 
+    let threshold = compression.value;
     for (let i = 0; i < pixels.length; i++) {
-        if (pixels[i] != current_color && amount_color > newX / 50) {
+        if (pixels[i] != current_color && amount_color > threshold) {
             output += `${current_color}:${amount_color};`
             current_color = pixels[i]
             amount_color = 1
