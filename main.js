@@ -64,6 +64,17 @@ upload.addEventListener("change", () => {
     };
 });
 
+document.getElementById("copyCode").addEventListener("click", () => {
+    const codeDiv = document.getElementById("code");
+    const text = codeDiv.innerText;
+
+    navigator.clipboard.writeText(text).then(() => {
+        alert("Copied to clipboard!");
+    }).catch(err => {
+        console.error("Copy failed:", err);
+    });
+});
+
 function updateCanvas(newX, newY) {
     if (!loadedImage) return;
 
